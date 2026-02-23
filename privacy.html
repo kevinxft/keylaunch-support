@@ -28,21 +28,27 @@
 
     body {
       margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
       min-height: 100vh;
-      padding: 24px 14px;
       font-family: "Manrope", "Avenir Next", sans-serif;
       color: var(--ink);
       background:
         radial-gradient(circle at 10% -10%, rgba(32, 93, 135, 0.14), transparent 42%),
         radial-gradient(circle at 90% 0%, rgba(23, 120, 94, 0.14), transparent 40%),
         var(--bg);
-      line-height: 1.68;
+      line-height: 1.58;
     }
 
     main {
-      width: min(860px, 100%);
-      margin: 0 auto;
-      padding: 24px;
+      width: min(900px, 100%);
+      margin: 0;
+      padding: 20px;
+      max-height: calc(100vh - 32px);
       border: 1px solid var(--line);
       border-radius: calc(var(--radius) + 4px);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.92));
@@ -74,17 +80,17 @@
     }
 
     h2 {
-      margin-top: 22px;
-      font-size: clamp(1.08rem, 2.2vw, 1.35rem);
+      margin-top: 14px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
     }
 
     p, li {
       color: var(--muted);
-      margin: 10px 0 0;
+      margin: 6px 0 0;
     }
 
     ul {
-      margin: 8px 0 0;
+      margin: 4px 0 0;
       padding-left: 20px;
     }
 
@@ -95,18 +101,42 @@
     }
 
     .links {
-      margin-top: 24px;
-      padding-top: 14px;
+      margin-top: 14px;
+      padding-top: 10px;
       border-top: 1px dashed var(--line);
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
     }
 
+    .cards {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+    }
+
+    .card h2 {
+      margin-top: 0;
+    }
+
     a {
       color: var(--accent);
       text-decoration-thickness: 1.5px;
       text-underline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 10px; }
+      main { padding: 16px; }
+      .cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -116,31 +146,26 @@
     <h1>Privacy Policy</h1>
     <p class="meta">Effective date: February 23, 2026</p>
 
-    <p>KeyLaunch ("the App") is a macOS keyboard app launcher.</p>
+    <p>KeyLaunch ("the App") does not collect any personal information from users.</p>
 
-    <h2>Information We Collect</h2>
-    <p>KeyLaunch does not collect, upload, store, or share personal data.</p>
-    <ul>
-      <li>App shortcut configuration is stored locally on your Mac.</li>
-      <li>No account sign-in is required.</li>
-      <li>No analytics SDKs, ads SDKs, or third-party tracking are included.</li>
-      <li>No personal information is sold, shared, or used for advertising.</li>
-    </ul>
-
-    <h2>Data Processing</h2>
-    <p>All app behavior is local to your device. We do not process your personal data on external servers.</p>
-
-    <h2>Data Sharing</h2>
-    <p>KeyLaunch does not share your data with third parties.</p>
-
-    <h2>Children's Privacy</h2>
-    <p>KeyLaunch is not directed to children under 13 and does not knowingly collect personal information from children.</p>
-
-    <h2>Changes to This Policy</h2>
-    <p>We may update this policy from time to time. Updates will be posted on this page with a revised effective date.</p>
-
-    <h2>Contact</h2>
-    <p>If you have any questions about this Privacy Policy, contact: <a href="mailto:kevinxft@gmail.com">kevinxft@gmail.com</a></p>
+    <section class="cards" aria-label="Privacy highlights">
+      <article class="card">
+        <h2>No Data Collection</h2>
+        <p>No account sign-in, analytics SDKs, ads SDKs, or tracking technologies are used.</p>
+      </article>
+      <article class="card">
+        <h2>Local-Only Behavior</h2>
+        <p>Shortcut settings stay on your Mac. We do not upload your data to external servers.</p>
+      </article>
+      <article class="card">
+        <h2>No Data Sharing</h2>
+        <p>We do not sell, share, or disclose user data to third parties.</p>
+      </article>
+      <article class="card">
+        <h2>Contact</h2>
+        <p>Questions about privacy: <a href="mailto:kevinxft@gmail.com">kevinxft@gmail.com</a></p>
+      </article>
+    </section>
 
     <div class="links">
       <a href="marketing.html">Marketing Page</a>
